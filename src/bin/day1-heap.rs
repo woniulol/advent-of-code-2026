@@ -35,12 +35,8 @@ fn main() {
         }
     }
 
-    let max: i64 = max_heap.into_iter().take(3).map(|(_, key)| key).product();
-    let min: i64 = min_heap
-        .into_iter()
-        .take(3)
-        .map(|Reverse((_, key))| key)
-        .product();
+    let max: i64 = max_heap.into_iter().map(|(_, key)| key).product();
+    let min: i64 = min_heap.into_iter().map(|Reverse((_, key))| key).product();
 
     println!("{max}, {min}");
 }
