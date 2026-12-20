@@ -1,12 +1,8 @@
 // we have dot 1, 2, 3 and we know the coord for three and we know the steps between
-// each dot to dot 2026.
+// each dot to dot 2026. We can then use bfs to get the distance between 3 dots to that dot.
+// so that locate the position of dot 2026 by drawing three circles.a
 //
-// so we know the distance between 3 dots to that dot. (bfs)
-//
-// so that locate the position of dot 2026 by drawing three circles
-//
-// and maybe something easier.
-
+// Sadly, there are multiple dots that are satisfied with such a criteria.
 use std::collections::{HashMap, HashSet, VecDeque};
 
 type Map = HashMap<u32, HashSet<u32>>;
@@ -89,31 +85,31 @@ fn main() {
 
     println!("{}", squares.len());
 
-    let distance1 = distance_between(680, 1, &squares);
-    let distance2 = distance_between(680, 2, &squares);
-    let distance3 = distance_between(680, 3, &squares);
+    // let distance1 = distance_between(680, 1, &squares);
+    // let distance2 = distance_between(680, 2, &squares);
+    // let distance3 = distance_between(680, 3, &squares);
 
     // println!("{}", distance1);
     // println!("{}", distance2);
     // println!("{}", distance3);
 
-    let dots1 = possible_dots_on_distance((47, 30), distance1);
-    let dots2 = possible_dots_on_distance((29, 59), distance2);
-    let dots3 = possible_dots_on_distance((56, 35), distance3);
+    // let dots1 = possible_dots_on_distance((47, 30), distance1);
+    // let dots2 = possible_dots_on_distance((29, 59), distance2);
+    // let dots3 = possible_dots_on_distance((56, 35), distance3);
 
     // println!("{:?}", dots1);
     // println!("{:?}", dots2);
     // println!("{:?}", dots3);
 
-    let center_candidate = dots1
-        .intersection(&dots2)
-        .into_iter()
-        .cloned()
-        .collect::<HashSet<(u32, u32)>>()
-        .intersection(&dots3)
-        .into_iter()
-        .cloned()
-        .collect::<HashSet<(u32, u32)>>();
+    // let center_candidate = dots1
+    //     .intersection(&dots2)
+    //     .into_iter()
+    //     .cloned()
+    //     .collect::<HashSet<(u32, u32)>>()
+    //     .intersection(&dots3)
+    //     .into_iter()
+    //     .cloned()
+    //     .collect::<HashSet<(u32, u32)>>();
 
     // println!("{center_candidate:?}");
 
@@ -132,30 +128,40 @@ fn main() {
     // The light with ID 1 goes at coordinates 47,30.
     // The light with ID 2 goes at coordinates 29,59.
     // The light with ID 3 goes at coordinates 56,35.
-    for candidate in center_candidate {
-        let dots1 = possible_dots_on_distance((47, 30), distance_between(1, 2026, &squares));
-        let dots2 = possible_dots_on_distance((29, 59), distance_between(2, 2026, &squares));
-        let dots3 = possible_dots_on_distance((56, 35), distance_between(3, 2026, &squares));
-        // let dots4 = possible_dots_on_distance(candidate, distance_between(680, 2026, &squares));
-        let dots = dots1
-            .intersection(&dots2)
-            .into_iter()
-            .cloned()
-            .collect::<HashSet<(u32, u32)>>()
-            .intersection(&dots3)
-            .into_iter()
-            .cloned()
-            .collect::<HashSet<(u32, u32)>>();
-        // .intersection(&dots4)
-        // .into_iter()
-        // .cloned()
-        // .collect::<HashSet<(u32, u32)>>();
-        println!("possible: {dots:?}");
-    }
+    // for candidate in center_candidate {
+    //     let dots1 = possible_dots_on_distance((47, 30), distance_between(1, 2026, &squares));
+    //     let dots2 = possible_dots_on_distance((29, 59), distance_between(2, 2026, &squares));
+    //     let dots3 = possible_dots_on_distance((56, 35), distance_between(3, 2026, &squares));
+    //     // let dots4 = possible_dots_on_distance(candidate, distance_between(680, 2026, &squares));
+    //     let dots = dots1
+    //         .intersection(&dots2)
+    //         .into_iter()
+    //         .cloned()
+    //         .collect::<HashSet<(u32, u32)>>()
+    //         .intersection(&dots3)
+    //         .into_iter()
+    //         .cloned()
+    //         .collect::<HashSet<(u32, u32)>>();
+    //     // .intersection(&dots4)
+    //     // .into_iter()
+    //     // .cloned()
+    //     // .collect::<HashSet<(u32, u32)>>();
+    //     println!("possible: {dots:?}");
+    // }
 
-    // let dots1 = possible_dots_on_distance((30, 47), distance_between(1, 2026, &squares));
-    // let dots2 = possible_dots_on_distance((59, 29), distance_between(2, 2026, &squares));
-    // let dots3 = possible_dots_on_distance((35, 56), distance_between(3, 2026, &squares));
+    let dots1 = possible_dots_on_distance((30, 47), distance_between(1, 680, &squares));
+    let dots2 = possible_dots_on_distance((59, 29), distance_between(2, 680, &squares));
+    let dots3 = possible_dots_on_distance((35, 56), distance_between(3, 680, &squares));
+    let dots = dots1
+        .intersection(&dots2)
+        .into_iter()
+        .cloned()
+        .collect::<HashSet<(u32, u32)>>()
+        .intersection(&dots3)
+        .into_iter()
+        .cloned()
+        .collect::<HashSet<(u32, u32)>>();
+
     // let dots4 = possible_dots_on_distance((20, 20), distance_between(680, 2026, &squares));
     // let dots4 = possible_dots_on_distance((21, 21), distance_between(680, 2026, &squares));
 
@@ -170,9 +176,10 @@ fn main() {
     // println!("{dots1:?}");
     //
 
-    // println!("{dots:?}");
+    println!("{dots:?}");
     // println!("{}", squares.len());
 
     // for (k, v) in squares {
-    //     println!("{} - {:?}", k, v); }
+    //     println!("{} - {:?}", k, v);
+    // }
 }
